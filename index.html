@@ -10,95 +10,159 @@
 <style>
   :root {
     --bg: #ffffff;
-    --text: #222222;
-    --muted: #666666;
-    --line: #dddddd;
+    --side-bg: #f7f8fa;
+    --text: #1f2328;
+    --muted: #5f6670;
+    --line: #e3e6ea;
     --accent: #1a4f8b;
     --title: #1f5c99;
-    --active-bg: #eaf1f9;
+    --active-bg: #e8eff8;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 20px; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
     font: 16px/1.55 "Inter", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+  /* Page layout: sidebar on the far left, content on the right */
+  .page { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh; }
+  .sidebar {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    padding: 28px 18px;
+    background: var(--side-bg);
+    border-right: 1px solid var(--line);
+  }
+  .content { padding: 0 48px; min-width: 0; }
+  .inner { max-width: 880px; margin: 0 auto; }
+
+  /* Search */
+  .search { position: relative; }
+  .search svg {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    width: 14px; height: 14px; color: var(--muted); pointer-events: none;
+  }
+  #search {
+    width: 100%; padding: 7px 10px 7px 31px;
+    border: 1px solid var(--line); border-radius: 4px;
+    background: #fff; color: var(--text);
+    font: inherit; font-size: .88rem;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  #search:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26, 79, 139, .12); }
+
+  /* Section menu */
+  .navlinks { display: flex; flex-direction: column; gap: 1px; margin-top: 18px; }
+  .navlinks a {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    font-size: .93rem; color: var(--text);
+    padding: 5px 10px; border-left: 2px solid transparent; border-radius: 0 3px 3px 0;
+    transition: background .15s, color .15s;
+  }
+  .navlinks a:hover { color: var(--title); text-decoration: none; background: rgba(26, 79, 139, .05); }
+  .navlinks a.active { color: var(--title); font-weight: 600; background: var(--active-bg); border-left-color: var(--title); }
+  .navlinks a.off { color: #a8aeb5; pointer-events: none; }
+  .navlinks .n { font-size: .78rem; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
 
   /* Header */
-  header { padding: 48px 0 24px; }
+  header { padding: 48px 0 28px; border-bottom: 1px solid var(--line); }
   .hero { display: flex; gap: 24px; align-items: center; }
   .hero img { width: 110px; height: 110px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
-  h1 { color: var(--title); font-size: 2rem; font-weight: 700; margin: 0 0 2px; line-height: 1.2; }
+  h1 { color: var(--title); font-size: 2rem; font-weight: 700; margin: 0 0 4px; line-height: 1.2; letter-spacing: -.01em; }
   .role { color: var(--muted); margin: 0; }
   .thesis { margin: 18px 0 0; }
   .about { margin: 12px 0 0; }
-  .links { margin-top: 12px; font-size: .95rem; }
+  .links { margin-top: 14px; font-size: .95rem; }
   .links a + a::before { content: "|"; color: var(--line); margin: 0 10px; display: inline-block; }
 
-  /* Layout: menu column on the left */
-  header { border-bottom: 1px solid var(--line); }
-  .layout { display: grid; grid-template-columns: 190px 1fr; gap: 48px; align-items: start; }
-  aside { position: sticky; top: 0; padding-top: 32px; }
-  .navlinks { display: flex; flex-direction: column; gap: 2px; margin-top: 14px; }
-  .navlinks a { font-size: .95rem; color: var(--text); padding: 4px 0 4px 10px; border-left: 2px solid transparent; }
-  .navlinks a:hover { color: var(--title); text-decoration: none; }
-  .navlinks a.active { color: var(--title); font-weight: 600; background: var(--active-bg); border-left-color: var(--title); }
-  .navlinks a { transition: background .15s, color .15s; }
-  #search { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--text); font: inherit; font-size: .88rem; }
-  #search:focus { outline: none; border-color: var(--accent); }
-
   /* Sections */
-  section { padding: 32px 0 0; }
+  section { padding: 36px 0 0; }
   h2 { color: var(--title); font-size: 1.3rem; font-weight: 700; margin: 0 0 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
-  .intro { color: var(--muted); font-size: .9rem; margin: 0 0 12px; }
-  .year { font-weight: 700; font-size: .95rem; margin: 18px 0 6px; }
-  .item { margin: 0 0 14px; }
-  .item .t { font-weight: 600; line-height: 1.4; }
-  .item .m { font-size: .92rem; color: var(--muted); }
+  .intro { color: var(--muted); font-size: .9rem; margin: 0 0 4px; }
+
+  .item { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .item:last-child { border-bottom: 0; }
+  .item .t { font-weight: 600; line-height: 1.45; }
+  .item .m { font-size: .92rem; color: var(--muted); margin-top: 2px; }
   .item .m b { color: var(--text); font-weight: 600; }
-  .item .acts { display: flex; flex-wrap: wrap; gap: 14px; font-size: .88rem; }
-  .badge { font-size: .85rem; font-weight: 400; color: var(--muted); margin-left: 6px; white-space: nowrap; }
-  .badge::before { content: "["; }
-  .badge::after { content: "]"; }
+  .item .d { font-size: .92rem; margin-top: 4px; }
+  .item .acts { display: flex; flex-wrap: wrap; gap: 14px; font-size: .88rem; margin-top: 4px; }
+
+  /* Affiliations */
+  .orgs { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; margin-top: 4px; font-size: .9rem; font-weight: 500; color: var(--accent); }
+  .orgs .org { white-space: normal; }
+
+  /* Tags */
+  .tag {
+    display: inline-block; vertical-align: 2px;
+    font-size: .65rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+    line-height: 1.5; padding: 1px 7px; border-radius: 2px; white-space: nowrap;
+  }
+  .tags { margin: 5px 0 3px; line-height: 1; }
+  .tags .tag { vertical-align: 0; }
+  a.tag::after { content: " \2197"; font-size: .9em; }
+  a.tag:hover { text-decoration: none; box-shadow: inset 0 0 0 1px currentColor; }
+  .tag-article   { background: #dde8f6; color: #1d4f8c; }
+  .tag-preprint  { background: #f6e9cf; color: #855806; }
+  .tag-report    { background: #dcefe0; color: #276338; }
+  .tag-talk      { background: #d5edf0; color: #0b6670; }
+  .tag-poster    { background: #ebe1f5; color: #683c90; }
+  .tag-organizer { background: #f6dfe8; color: #8f2c56; }
+  .tag-neutral   { background: #eceef1; color: #3d434b; }
+  .tag-org {
+    background: #eceef1; color: #3d434b;
+    margin-left: 5px; padding: 0 6px; font-size: .62rem; vertical-align: 1px;
+  }
 
   /* Teaching table */
-  .table-wrap { overflow-x: auto; }
+  .table-wrap { overflow-x: auto; margin-top: 10px; }
   table { width: 100%; border-collapse: collapse; font-size: .92rem; }
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { font-weight: 700; border-bottom: 2px solid var(--text); }
   td.h, th.h { text-align: right; white-space: nowrap; }
+  td .sub { color: var(--muted); font-size: .82rem; }
   tfoot td { font-weight: 700; border-bottom: none; }
   .empty { color: var(--muted); padding: 30px 0; }
 
-  footer { margin-top: 48px; padding: 18px 0 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+  footer { margin-top: 56px; padding: 18px 0 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
 
-  @media (max-width: 760px) {
-    header { padding-top: 32px; }
+  @media (max-width: 900px) {
+    .page { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; padding: 16px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .navlinks { flex-direction: row; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; }
+    .navlinks a { padding: 2px 0; border-left: 0; background: none !important; }
+    .navlinks .n { display: none; }
+    .content { padding: 0 16px; }
+    header { padding-top: 28px; }
     .hero { flex-direction: column; align-items: flex-start; gap: 14px; }
     .hero img { width: 90px; height: 90px; }
-    .layout { grid-template-columns: 1fr; gap: 0; }
-    aside { position: static; padding-top: 20px; }
-    .navlinks { flex-direction: row; flex-wrap: wrap; gap: 4px 16px; }
-    .navlinks a { padding: 2px 0; border-left: none; }
   }
 </style>
 </head>
 <body>
 
-<header><div class="wrap" id="hero"></div></header>
-<div class="wrap layout">
-  <aside>
-    <input id="search" type="search" placeholder="Search…" aria-label="Search activities">
+<div class="page">
+  <aside class="sidebar">
+    <div class="search">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="Search…" aria-label="Search activities">
+    </div>
     <nav class="navlinks" id="navlinks"></nav>
   </aside>
-  <main id="main"></main>
+
+  <div class="content">
+    <div class="inner">
+      <header id="hero"></header>
+      <main id="main"></main>
+      <footer id="foot"></footer>
+    </div>
+  </div>
 </div>
-<footer><div class="wrap" id="foot"></div></footer>
 
 <script src="data.js"></script>
 <script>
@@ -112,78 +176,137 @@
     return me ? a.split(me).join(`<b>${me}</b>`) : a;
   };
   const acts = list => {
-    const html = list.filter(([u]) => u).map(([u, t]) => link(u, t)).join("");
+    const html = (list || []).filter(([u]) => u).map(([u, t]) => link(u, t)).join("");
     return html ? `<div class="acts">${html}</div>` : "";
   };
   const yearOf = it => parseInt(String(it.year).slice(-4), 10) || 0;
+  const ORG = typeof ORGS === "object" ? ORGS : {};
+  const orgOf = key => ORG[key] || { name: key };
+
+  const tag = (kind, label, url) => {
+    if (!label) return "";
+    return url
+      ? `<a class="tag tag-${kind}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`
+      : `<span class="tag tag-${kind}">${esc(label)}</span>`;
+  };
+
+  const orgsHtml = keys => {
+    if (!keys || !keys.length) return "";
+    return `<div class="orgs">${keys.map(k => {
+      const o = orgOf(k);
+      const inner = `${esc(o.name)}${o.short ? `<span class="tag tag-org">${esc(o.short)}</span>` : ""}`;
+      return `<span class="org">${o.url ? `<a href="${esc(o.url)}" target="_blank" rel="noopener">${inner}</a>` : inner}</span>`;
+    }).join("")}</div>`;
+  };
+
+  // Common layout of an entry: tag + title, authors, affiliations, description, place/date, links
+  const entry = ({ tag: t = "", title, authors, orgs, desc, meta, links }) => `
+    <div class="t">${esc(title)}</div>
+    ${authors ? `<div class="m">${boldMe(authors)}</div>` : ""}
+    ${orgsHtml(orgs)}
+    ${t ? `<div class="tags">${t}</div>` : ""}
+    ${desc ? `<div class="d">${esc(desc)}</div>` : ""}
+    ${meta ? `<div class="m">${meta}</div>` : ""}
+    ${acts(links)}`;
+
+  const from = (key, kind) => (ACTIVITIES[key] || []).map(it => ({ ...it, _kind: kind }));
+
+  const LEVELS = { L1: "1st-year Bachelor's", L2: "2nd-year Bachelor's", L3: "3rd-year Bachelor's", M1: "1st-year Master's", M2: "2nd-year Master's", ENGINEERING: "Final-year engineering" };
 
   const SECTIONS = [
-    { key: "publications", label: "Publications", stat: "Publications",
-      intro: "Peer-reviewed journal articles and conference papers.",
-      item: it => `<div class="t">${esc(it.title)}</div>
-        <div class="m">${boldMe(it.authors)}</div>
-        <div class="m"><i>${esc(it.venue)}</i></div>
-        ${acts([[it.doi, "DOI ↗"], [it.pdf, "PDF ↗"], [it.code, "Code ↗"]])}` },
-    { key: "preprints", label: "Preprints", stat: "Preprints",
-      intro: "Papers shared online before or during peer review.",
-      item: it => `<div class="t">${esc(it.title)}${it.status ? `<span class="badge warm">${esc(it.status)}</span>` : ""}</div>
-        <div class="m">${boldMe(it.authors)}</div>
-        ${it.venue ? `<div class="m"><i>${esc(it.venue)}</i></div>` : ""}
-        ${acts([[it.link, "Read ↗"]])}` },
-    { key: "reports", label: "Reports", stat: "Research reports",
+    { key: "papers", label: "Papers",
+      intro: "Peer-reviewed journal articles and preprints.",
+      items: () => [...from("publications", "article"), ...from("preprints", "preprint")],
+      item: it => it._kind === "article"
+        ? entry({
+            tag: tag("article", "Article", it.doi || it.pdf),
+            title: it.title, authors: it.authors, orgs: it.orgs,
+            meta: joinMeta([it.venue ? `<i>${esc(it.venue)}</i>` : "", esc(it.year)]),
+            links: [[it.doi && it.pdf ? it.pdf : "", "PDF ↗"], [it.code, "Code ↗"]] })
+        : entry({
+            tag: tag("preprint", "Preprint", it.link),
+            title: it.title, authors: it.authors, orgs: it.orgs,
+            meta: joinMeta([it.venue ? `<i>${esc(it.venue)}</i>` : "", esc(it.status), esc(it.year)]) }) },
+
+    { key: "reports", label: "Reports",
       intro: "Technical and research reports.",
-      item: it => `<div class="t">${esc(it.title)}</div>
-        <div class="m">${joinMeta([it.authors ? boldMe(it.authors) : "", esc(it.institution)])}</div>
-        ${acts([[it.link, "Read ↗"]])}` },
-    { key: "internships", label: "Internships", stat: "Internship reports",
+      items: () => from("reports", "report"),
+      item: it => entry({
+        tag: tag("report", "Report", it.link),
+        title: it.title, authors: it.authors, orgs: it.orgs,
+        meta: esc(it.year) }) },
+
+    { key: "internships", label: "Internships",
       intro: "Internship reports written before and during my PhD.",
-      item: it => `<div class="t">${esc(it.title)}</div>
-        <div class="m">${joinMeta([esc(it.institution), it.supervisor ? "Supervised by " + esc(it.supervisor) : "", esc(it.duration)])}</div>
-        ${acts([[it.link, "Read ↗"]])}` },
-    { key: "teaching", label: "Teaching", stat: "Teaching hours", table: true,
-      intro: "Classes I taught at university." },
+      items: () => from("internships", "report"),
+      item: it => entry({
+        tag: tag("report", "Report", it.link),
+        title: it.title, orgs: it.orgs,
+        meta: joinMeta([esc(it.degree), it.supervisor ? "Supervised by " + esc(it.supervisor) : "", esc(it.duration)]) }) },
+
+    { key: "teaching", label: "Teaching", table: true,
+      intro: "Classes I taught at university.",
+      items: () => from("teaching") },
+
     { key: "supervision", label: "Supervision",
       intro: "Student internships I supervised.",
+      items: () => from("supervision"),
       item: it => {
-        const LV = { L1: "1st-year Bachelor's", L2: "2nd-year Bachelor's", L3: "3rd-year Bachelor's", M1: "1st-year Master's", M2: "2nd-year Master's", ENGINEERING: "Final-year engineering" };
-        const lvl = LV[String(it.level).toUpperCase()] || it.level;
-        const title = it.topic || `${lvl} internship`;
-        return `<div class="t">${esc(title)}${it.level ? `<span class="badge">${esc(it.level)}</span>` : ""}</div>
-        <div class="m">${joinMeta([it.topic ? esc(lvl) + " internship" : "", it.student ? "Student: " + esc(it.student) : "", it.coSupervisors ? "Co-supervised with " + esc(it.coSupervisors) : "", esc(it.duration), esc(it.institution)])}</div>`; } },
-    { key: "conferences", label: "Conferences", stat: "Conference talks & posters",
+        const lvl = LEVELS[String(it.level).toUpperCase()] || it.level;
+        return entry({
+          tag: tag("neutral", it.level),
+          title: it.topic || `${lvl} internship`, orgs: it.orgs,
+          meta: joinMeta([
+            it.topic ? esc(lvl) + " internship" : "",
+            it.student ? "Student: " + esc(it.student) : "",
+            it.coSupervisors ? "Co-supervised with " + esc(it.coSupervisors) : "",
+            esc(it.duration), esc(it.year)]) });
+      } },
+
+    { key: "conferences", label: "Conferences",
       intro: "Talks and posters at scientific conferences and workshops.",
-      item: it => {
-        const cls = /poster/i.test(it.type) ? "green" : "";
-        return `<div class="t">${esc(it.title)}${it.type ? `<span class="badge ${cls}">${esc(it.type)}</span>` : ""}</div>
-        ${it.authors ? `<div class="m">${boldMe(it.authors)}</div>` : ""}
-        <div class="m">${joinMeta([`<i>${esc(it.event)}</i>`, esc(it.location), esc(it.date)])}</div>
-        ${acts([[it.link, "Abstract ↗"]])}`; } },
+      items: () => from("conferences"),
+      item: it => entry({
+        tag: tag(/poster/i.test(it.type) ? "poster" : "talk", it.type || "Talk", it.link),
+        title: it.title, authors: it.authors, orgs: it.orgs,
+        meta: joinMeta([`<i>${esc(it.event)}</i>`, esc(it.location), esc(it.date || it.year)]) }) },
+
     { key: "fieldwork", label: "Fieldwork",
       intro: "Field missions at sea and on the coast to collect acoustic data.",
-      item: it => `<div class="t">${esc(it.title)}</div>
-        ${joinMeta([esc(it.location), esc(it.dates)]) ? `<div class="m">${joinMeta([esc(it.location), esc(it.dates)])}</div>` : ""}
-        ${it.description ? `<div class="m">${esc(it.description)}</div>` : ""}
-        ${it.partners ? `<div class="m">Partners: ${esc(it.partners)}</div>` : ""}
-        ${acts([[it.link, "More ↗"]])}` },
-    { key: "outreach", label: "Outreach", stat: "Outreach talks",
+      items: () => from("fieldwork"),
+      item: it => entry({
+        title: it.title, orgs: it.orgs, desc: it.description,
+        meta: joinMeta([esc(it.location), esc(it.dates || it.year)]),
+        links: [[it.link, "Website ↗"]] }) },
+
+    { key: "outreach", label: "Outreach",
       intro: "Talks and events to share science with the general public.",
-      item: it => `<div class="t">${esc(it.title)}</div>
-        <div class="m">${joinMeta([`<b>${esc(it.event)}</b>`, esc(it.audience), esc(it.location), esc(it.date)])}</div>
-        ${acts([[it.link, "More ↗"]])}` },
-    { key: "summerSchools", label: "Summer Schools", stat: "Summer schools",
+      items: () => from("outreach"),
+      item: it => entry({
+        title: it.title, orgs: it.orgs,
+        meta: joinMeta([`<b>${esc(it.event)}</b>`, esc(it.audience), esc(it.location), esc(it.date || it.year)]),
+        links: [[it.link, "More ↗"]] }) },
+
+    { key: "summerSchools", label: "Summer Schools",
       intro: "Summer schools I organized or attended.",
-      item: it => {
-        const cls = /organi/i.test(it.role) ? "warm" : "";
-        return `<div class="t">${esc(it.name)}${it.role ? `<span class="badge ${cls}">${esc(it.role)}</span>` : ""}</div>
-        <div class="m">${joinMeta([esc(it.location), esc(it.dates)])}</div>
-        ${it.details ? `<div class="m">${esc(it.details)}</div>` : ""}
-        ${acts([[it.link, "Website ↗"]])}`; } }
+      items: () => from("summerSchools"),
+      item: it => entry({
+        tag: tag(/organi/i.test(it.role) ? "organizer" : "neutral", it.role),
+        title: it.name, orgs: it.orgs, desc: it.details,
+        meta: joinMeta([esc(it.location), esc(it.dates || it.year)]),
+        links: [[it.link, "Website ↗"]] }) }
   ];
 
-  const getList = key => (ACTIVITIES[key] || []).slice().sort((a, b) => yearOf(b) - yearOf(a));
+  const getList = s => s.items().sort((a, b) => yearOf(b) - yearOf(a));
   const totalHours = list => list.reduce((s, it) => s + (Number(it.hours) || 0), 0);
+  const TAG_WORDS = { article: "article paper", preprint: "preprint paper", report: "report" };
+  const haystack = it => [
+    ...Object.entries(it).filter(([k]) => k !== "orgs" && k[0] !== "_").map(([, v]) => v),
+    ...(it.orgs || []).flatMap(k => { const o = orgOf(k); return [o.name, o.short]; }),
+    TAG_WORDS[it._kind] || ""
+  ].join(" ").toLowerCase();
 
-  // ----- Hero -----
+  // ----- Header -----
   const P = PROFILE, L = P.links || {};
   const linkItems = [
     [L.email && "mailto:" + L.email, "Email"], [L.orcid, "ORCID"], [L.scholar, "Google Scholar"],
@@ -204,46 +327,37 @@
     ${linkItems.length ? `<div class="links">${linkItems.map(([u, t]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join("")}</div>` : ""}`;
   document.title = `${P.name} · PhD Portfolio`;
 
-  document.getElementById("navlinks").innerHTML =
-    SECTIONS.filter(s => (ACTIVITIES[s.key] || []).length).map(s => `<a href="#${s.key}">${s.label}</a>`).join("");
-
   document.getElementById("foot").innerHTML =
     `© ${new Date().getFullYear()} ${esc(P.name)} · Last updated ${new Date(document.lastModified).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}`;
 
   // ----- Sections -----
+  const ALL = SECTIONS.map(s => ({ ...s, list: getList(s) })).filter(s => s.list.length);
+
   function render(query) {
     const q = (query || "").trim().toLowerCase();
-    const match = it => !q || Object.values(it).join(" ").toLowerCase().includes(q);
-    let html = "", shown = 0;
+    const match = it => !q || haystack(it).includes(q);
+    let html = "", nav = "", shown = 0;
 
-    for (const s of SECTIONS) {
-      const list = getList(s.key).filter(match);
+    for (const s of ALL) {
+      const list = s.list.filter(match);
+      nav += `<a href="#${s.key}"${list.length ? "" : ` class="off"`}>${s.label}<span class="n">${list.length}</span></a>`;
       if (!list.length) continue;
       shown++;
-      let body;
-      if (s.table) {
-        body = `<div class="table-wrap"><table>
-          <thead><tr><th>Year</th><th>Course</th><th>Level</th><th>Type</th><th class="h">Hours</th></tr></thead>
-          <tbody>${list.map(it => `<tr>
-            <td>${esc(it.year)}</td>
-            <td><b>${esc(it.course)}</b><br><span style="color:var(--muted);font-size:.82rem">${esc(it.institution)}</span></td>
-            <td>${esc(it.level)}</td><td>${esc(it.type)}</td><td class="h">${esc(it.hours)} h</td></tr>`).join("")}</tbody>
-          <tfoot><tr><td colspan="4">Total</td><td class="h">${totalHours(list)} h</td></tr></tfoot>
-        </table></div>`;
-      } else {
-        let lastYear = null;
-        const anyYear = list.some(it => yearOf(it));
-        body = list.map(it => {
-          const y = yearOf(it);
-          const head = anyYear && y !== lastYear ? (y ? `<div class="year">${y}</div>` : `<div class="year"></div>`) : "";
-          lastYear = y;
-          return head + `<div class="item">${s.item(it)}</div>`;
-        }).join("");
-      }
+      const body = s.table
+        ? `<div class="table-wrap"><table>
+            <thead><tr><th>Year</th><th>Course</th><th>Level</th><th>Type</th><th class="h">Hours</th></tr></thead>
+            <tbody>${list.map(it => `<tr>
+              <td>${esc(it.year)}</td>
+              <td><b>${esc(it.course)}</b><br><span class="sub">${esc(it.institution)}</span></td>
+              <td>${esc(it.level)}</td><td>${esc(it.type)}</td><td class="h">${esc(it.hours)} h</td></tr>`).join("")}</tbody>
+            <tfoot><tr><td colspan="4">Total</td><td class="h">${totalHours(list)} h</td></tr></tfoot>
+          </table></div>`
+        : list.map(it => `<div class="item">${s.item(it)}</div>`).join("");
       html += `<section id="${s.key}">
         <h2>${s.label}</h2>
         <p class="intro">${s.intro}</p>${body}</section>`;
     }
+    document.getElementById("navlinks").innerHTML = nav;
     document.getElementById("main").innerHTML =
       shown ? html : `<p class="empty">No results for “${esc(query)}”.</p>`;
   }
