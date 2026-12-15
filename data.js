@@ -274,4 +274,81 @@ const ACTIVITIES = {
     },
     {
       year: 2025,
-      dates
+      dates: "September 21–28, 2025",
+      title: "At-sea mission in the Mediterranean Sea",
+      orgs: ["LIS", "UTLN", "CIAN", "L181"],
+      location: "Mediterranean Sea",
+      description: "Real-time recording and localisation of sperm whales using passive acoustics.",
+      link: "https://cian.lis-lab.fr/whaleway/"
+    },
+    {
+      year: 2024,
+      dates: "September 7–21, 2024",
+      title: "At-sea mission in the Mediterranean Sea",
+      orgs: ["LIS", "UTLN", "CIAN", "L181"],
+      location: "Mediterranean Sea",
+      description: "Real-time recording and localisation of sperm whales using passive acoustics.",
+      link: "https://cian.lis-lab.fr/whaleway/"
+    },
+    {
+      year: 2023,
+      dates: "September 15–29, 2023",
+      title: "At-sea mission in the Mediterranean Sea",
+      orgs: ["LIS", "UTLN", "CIAN", "LIVETOGETHER"],
+      location: "Mediterranean Sea",
+      description: "Real-time recording and localisation of cetaceans using passive acoustics.",
+      link: ""
+    }
+  ],
+
+
+  // ---------- Outreach / public talks ----------
+  outreach: [
+    {
+      year: 2025,
+      date: "",
+      title: "Decoding echolocation: Good practices for studying the sonar of marine animals",
+      orgs: ["LIS", "CIAN"],
+      event: "EUROPAM",
+      audience: "Researchers",
+      location: "Toulon, France",
+      link: ""
+    },
+    {
+      year: 2025,
+      date: "",
+      title: "Plongée dans le monde de la bioacoustique",
+      orgs: ["UTLN"],
+      event: "Fête de la Science",
+      audience: "General public",
+      location: "Toulon, France",
+      link: ""
+    }
+  ],
+
+
+  // ---------- Summer schools ----------
+  // role: "Organizer" or "Participant"
+  summerSchools: [
+    {
+      year: 2025,
+      dates: "May 2025",
+      name: "ERMITES 2025",
+      orgs: ["CIAN", "LIS", "UTLN"],
+      location: "La Garde, France",
+      role: "Organizer",
+      details: "",
+      link: "https://cian.lis-lab.fr/ermites2025/"
+    },
+    {
+      year: 2024,
+      dates: "May 2024",
+      name: "ERMITES 2024",
+      orgs: ["CIAN", "LIS", "UTLN"],
+      location: "La Garde, France",
+      role: "Organizer",
+      details: "",
+      link: "https://cian.lis-lab.fr/ermites2024/"
+    }
+  ]
+};
